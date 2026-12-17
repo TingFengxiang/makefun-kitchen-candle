@@ -1,5 +1,5 @@
-"""Write the candle recipe entry to /output/entry.txt for the judge."""
-import os
+"""Entry program: writes the judged candle recipe to /output/entry.txt."""
+from pathlib import Path
 
 ENTRY = """Inspired-by Mahogany Teakwood candle (one 220 g jar): soy wax 190 g; fragrance blend 19 g (10% load): mahogany-type wood accord 7 g, black teakwood accord 5 g, dark oak accord 4 g, frosted lavender 3 g; cotton wick for a 7-8 cm jar, about 1.5 g.
 1. Fix the wick in the centre of the jar.
@@ -11,9 +11,9 @@ Safety: burn on a heatproof surface, never leave unattended, and stop with 1 cm 
 
 
 def main():
-    os.makedirs("/output", exist_ok=True)
-    with open("/output/entry.txt", "w", encoding="utf-8") as f:
-        f.write(ENTRY + "\n")
+    out = Path("/output/entry.txt")
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(ENTRY + "\n", encoding="utf-8")
 
 
 if __name__ == "__main__":
